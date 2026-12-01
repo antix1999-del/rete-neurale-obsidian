@@ -301,7 +301,33 @@ description: Approvo o rifiuto i collegamenti proposti
 4. Filtri: mostra i **tag**, nascondi allegati e note **orfane**.
 5. In **Forze** alza la distanza dei collegamenti (circa 250) per un grafo più arioso.
 
-Facoltativo, per l'estetica: tema **Things**.
+### Estensioni da installare
+
+In Obsidian: **Impostazioni** → **Plugin della community** → attiva i plugin della community → **Sfoglia** → cerca il nome → **Installa** → **Abilita**.
+
+**Quelle che uso:**
+
+| Estensione | A cosa serve |
+|---|---|
+| **Homepage** | all'avvio apre la nota che scegli (la giornaliera di oggi) |
+| **Calendar** | calendario laterale per sfogliare le note giornaliere |
+| **Full Calendar** | calendario completo dentro Obsidian, anche da calendari online |
+| **Explorer Hider** | nasconde file e cartelle dall'elenco a sinistra |
+
+**Facoltative, se ti servono:**
+
+| Estensione | A cosa serve |
+|---|---|
+| **Latex Suite** | scrivere formule molto più in fretta |
+| **PDF++** | evidenziare e annotare i PDF, con link al punto esatto |
+| **Terminal** | terminale dentro Obsidian, per avviare `claude` senza uscire (da computer) |
+| **Global Search and Replace** | cerca e sostituisci in tutto il vault |
+
+**Plugin integrati** (Impostazioni → Plugin principali), da tenere attivi: Vista grafo, Backlink, Link in uscita, Tag, Proprietà, Note giornaliere, Modelli, Canvas, Segnalibri, Struttura.
+
+**Tema** (Impostazioni → Aspetto → Temi → Gestisci): **Things**.
+
+Il grafo funziona anche senza nessuna estensione della community.
 
 ## 7. Uso di tutti i giorni
 
