@@ -28,6 +28,7 @@ MioVault/                  ← questa cartella la apri in Obsidian
 ├── CLAUDE.md              ← regole per Claude
 ├── .claude/
 │   ├── grafo.py           ← lo script
+│   ├── pannello/          ← app locale (parte 9, facoltativa)
 │   └── commands/
 │       ├── collega.md
 │       └── approva.md
@@ -483,3 +484,44 @@ Aggiungi in fondo a `CLAUDE.md`:
      entro 14.
   5. Riassumi cosa ho studiato e i dubbi rimasti aperti.
 ```
+
+## 9. Il pannello (facoltativo)
+
+Una piccola app che gira sul tuo computer e si apre nel browser: tutto quello che fai lì finisce negli stessi file `.md` che vedi in Obsidian.
+
+| Scheda | Cosa fa |
+|---|---|
+| **Oggi** | i prossimi 14 giorni dell'agenda, le cose da fare con le spunte, e campi veloci per scrivere nella giornaliera di oggi |
+| **Note** | elenco delle note per cartella, ricerca, editor con anteprima (formule comprese) e creazione di note nuove |
+| **Grafo** | il grafo dei collegamenti approvati: clicchi un nodo e vedi a cosa collega, con il motivo |
+| **Strumenti** | rilancia `grafo.py scan` e sposta in «Archivio» gli impegni passati |
+
+I file sono nella cartella [`pannello/`](pannello) di questo repository. Copiali in `MioVault/.claude/pannello/`:
+
+```
+MioVault/.claude/
+├── grafo.py
+└── pannello/
+    ├── server.py     ← il server (solo Python 3, niente da installare)
+    ├── index.html    ← la pagina
+    ├── avvia.sh      ← avvio con un clic (Linux/Mac)
+    └── icona.svg
+```
+
+**Avvio**, dalla cartella `MioVault`:
+
+```
+python3 .claude/pannello/server.py
+```
+
+Si apre `http://localhost:8787`; lo fermi con `Ctrl+C`. In alternativa `sh .claude/pannello/avvia.sh` lo avvia in sottofondo e apre il browser.
+
+**Cosa si aspetta:** le cartelle e i modelli della parte 8 (`personale/agenda.md` con «In arrivo» e «Archivio», `personale/da-fare.md`, `_meta/modelli/giornaliera.md`) e il `grafo.json` creato da `grafo.py scan`. Gli impegni in agenda hanno la forma `- **GG-MM-AAAA ore HH:MM** — testo`: se li scrivi a mano, rispetta quel formato.
+
+**Sicurezza:**
+- risponde solo dal tuo computer (`127.0.0.1`), non dalla rete;
+- scrive solo file `.md` dentro `vault/`, mai in `.obsidian`;
+- prima di ogni modifica salva una copia in `.claude/pannello/backup/` (tiene le ultime 300);
+- se una nota è cambiata in Obsidian dopo che l'hai aperta, non la sovrascrive.
+
+Serve internet solo per caratteri, formule e disegno del grafo (librerie caricate da CDN). Collegamenti tra note e smistamento serale restano nel terminale con Claude (`/collega`, `/approva`, «buonaserata claude»), perché serve la tua approvazione.
